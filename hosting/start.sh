@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Build a fresh image (pulling the latest caddy:2-alpine base) and replace the
+# running container with it. Safe to re-run: every invocation is a full redeploy.
 set -euo pipefail
 
 CONTAINER_NAME="electrum-plugins-website"
@@ -9,23 +11,14 @@ VOLUME_NAME="caddy_data"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+SITE_DIR="$SCRIPT_DIR/site"
 
-# Check if container is already running
-if docker ps --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
-    echo "Container '${CONTAINER_NAME}' is already running."
-    exit 0
-fi
-
-# Remove stopped container with the same name if it exists
-if docker ps -a --format '{{.Names}}' | grep -q "^${CONTAINER_NAME}$"; then
-    echo "Removing stopped container '${CONTAINER_NAME}'..."
-    docker rm "${CONTAINER_NAME}"
-fi
+trap 'rm -rf "$SITE_DIR"' EXIT
 
 # Copy site files into build context
 echo "Preparing site files..."
-rm -rf "$SCRIPT_DIR/site"
-mkdir -p "$SCRIPT_DIR/site"
+rm -rf "$SITE_DIR"
+mkdir -p "$SITE_DIR"
 cp -r "$REPO_DIR/index.html" \
       "$REPO_DIR/plugins.html" \
       "$REPO_DIR/developers.html" \
@@ -36,19 +29,24 @@ cp -r "$REPO_DIR/index.html" \
       "$REPO_DIR/css" \
       "$REPO_DIR/assets" \
       "$REPO_DIR/plugin" \
-      "$SCRIPT_DIR/site/"
+      "$SITE_DIR/"
 
-# Build the image
+# Build before touching the running container, so a failed build leaves the site up.
+# --pull fetches the current caddy:2-alpine instead of reusing a locally cached one.
 echo "Building image '${IMAGE_NAME}'..."
 docker build \
+    --pull \
+    --no-cache \
     -f "$SCRIPT_DIR/Dockerfile" \
     -t "${IMAGE_NAME}" \
     "$SCRIPT_DIR"
 
-# Clean up copied site files
-rm -rf "$SCRIPT_DIR/site"
+if docker container inspect "${CONTAINER_NAME}" >/dev/null 2>&1; then
+    echo "Replacing existing container '${CONTAINER_NAME}'..."
+    docker stop "${CONTAINER_NAME}" >/dev/null
+    docker rm "${CONTAINER_NAME}" >/dev/null
+fi
 
-# Run container
 echo "Starting container '${CONTAINER_NAME}'..."
 docker run -d \
     --name "${CONTAINER_NAME}" \

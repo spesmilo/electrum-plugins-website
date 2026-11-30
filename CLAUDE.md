@@ -10,7 +10,7 @@ Static website for the Electrum Bitcoin wallet plugins directory (plugins.electr
 ```bash
 cd hosting && ./start.sh
 ```
-This builds a Caddy 2 Alpine image, copies site files, and runs on port 80.
+This pulls the latest `caddy:2-alpine` base, builds a fresh image with the site files (no build cache), and replaces any existing container with it, serving on ports 80 and 443. Re-run it to deploy site changes and pick up Caddy/Alpine updates.
 
 ## Architecture
 
