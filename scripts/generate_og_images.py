@@ -49,7 +49,6 @@ PLUGINS = [
     ("swapserver-gui", "SwapServer GUI", "swapserver-gui.svg"),
     ("joinmarket-ng", "joinmarket-ng", "joinmarket-ng.png"),
     ("swapserver", "SwapServer", None),  # emoji icon, no file
-    ("watchtower", "Watchtower", "watchtower.svg"),
     ("lnurl-server", "LNURL Server", "lnurl-server.svg"),
     ("notary", "Notary", "notary.svg"),
     ("payserver", "PayServer", "payserver.svg"),

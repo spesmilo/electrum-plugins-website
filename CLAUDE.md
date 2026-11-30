@@ -24,7 +24,7 @@ This builds a Caddy 2 Alpine image, copies site files, and runs on port 80.
 
 `plugins.html` contains 3 plugin categories:
 - **Graphical User Interface** — Qt/QML GUI plugins (Audio MODEM, LabelSync, Revealer, etc.)
-- **Daemon only** — CLI/Daemon plugins (SwapServer, Watchtower, etc.)
+- **Daemon only** — CLI/Daemon plugins (SwapServer, LNURL Server, etc.)
 - **Hardware Wallets** — Trezor, Ledger, Coldcard, BitBox02, etc.
 
 Each plugin is an `<article class="plugin-card">` with icon, name, description, and links. Plugins carry platform badges (`badge-qt` for Desktop, `badge-qml` for Android, `badge-cli` for CLI) indicating which platforms they support. Internal plugins (bundled with Electrum) carry a `badge-internal` badge labeled "Internal".

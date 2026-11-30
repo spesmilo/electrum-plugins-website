@@ -29,7 +29,6 @@ This site lists plugins for the Electrum Bitcoin wallet (enabled via Tools → P
 
 ## Daemon only plugins
 - [SwapServer](https://plugins.electrum.org/plugins.html#swapserver): Offer submarine swaps to other Electrum users, enabling trustless exchanges between on-chain and Lightning in both directions. (CLI; internal; source: https://electrum.readthedocs.io/en/latest/swapserver.html)
-- [Watchtower](https://plugins.electrum.org/plugins.html#watchtower): Monitor Lightning channels and broadcast penalty transactions if a counterparty attempts to cheat by publishing a revoked commitment transaction. (CLI; internal)
 - [LNURL Server](https://plugins.electrum.org/plugins.html#lnurl-server): Receive Lightning Network payments through a static URL. Implements the LNURL protocol to provide a reusable payment endpoint. (CLI; external; source: https://github.com/f321x/electrum-lnurl-server)
 - [Notary](https://plugins.electrum.org/plugins.html#notary): Proof-of-burn for Nostr events. Create a provable cost for the creation of Nostr events. (CLI; external; source: https://github.com/spesmilo/notary)
 - [PayServer](https://plugins.electrum.org/plugins.html#payserver): HTTP server for receiving Bitcoin payments. Provides a self-hosted payment processing endpoint for merchants and services. (CLI; external; source: https://github.com/spesmilo/electrum-payserver)

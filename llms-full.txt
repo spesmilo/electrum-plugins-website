@@ -171,14 +171,6 @@ Offer submarine swaps to other Electrum users, enabling trustless exchanges betw
 - Page: https://plugins.electrum.org/plugins.html#swapserver
 - Documentation: https://electrum.readthedocs.io/en/latest/swapserver.html
 
-#### Watchtower
-
-Monitor Lightning channels and broadcast penalty transactions if a counterparty attempts to cheat by publishing a revoked commitment transaction.
-
-- Platforms: CLI
-- Distribution: Internal (bundled with Electrum)
-- Page: https://plugins.electrum.org/plugins.html#watchtower
-
 #### LNURL Server
 
 Receive Lightning Network payments through a static URL. Implements the LNURL protocol to provide a reusable payment endpoint.
