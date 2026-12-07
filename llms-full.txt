@@ -264,6 +264,15 @@ Provides support for Trezor hardware wallets (Model One, Model T, Safe 3, and ot
 - Distribution: Internal (bundled with Electrum)
 - Page: https://plugins.electrum.org/plugins.html#trezor
 
+#### OneKey
+
+Provides USB support for OneKey Pro 2 and OneKey Neo hardware wallets, including single-signature, multisig, and message signing.
+
+- Platforms: Desktop
+- Distribution: External (third-party)
+- Page: https://plugins.electrum.org/plugins.html#onekey
+- View Repository: https://github.com/OneKeyHQ/hardware-js-sdk/tree/onekey/plugins/electrum
+
 ## Plugin development guide
 
 ### Overview

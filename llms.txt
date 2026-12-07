@@ -42,6 +42,7 @@ This site lists plugins for the Electrum Bitcoin wallet (enabled via Tools → P
 - [Ledger](https://plugins.electrum.org/plugins.html#ledger): Provides support for Ledger hardware wallets (Nano S, Nano X, and others). (Desktop, CLI; internal)
 - [Safe-T mini](https://plugins.electrum.org/plugins.html#safe-t-mini): Provides support for the Archos Safe-T mini hardware wallet. (Desktop; internal)
 - [Trezor](https://plugins.electrum.org/plugins.html#trezor): Provides support for Trezor hardware wallets (Model One, Model T, Safe 3, and others). (Desktop, CLI; internal)
+- [OneKey](https://plugins.electrum.org/plugins.html#onekey): Provides USB support for OneKey Pro 2 and OneKey Neo hardware wallets, including single-signature, multisig, and message signing. (Desktop; external; source: https://github.com/OneKeyHQ/hardware-js-sdk/tree/onekey/plugins/electrum)
 
 ## Optional
 - [Full site content (llms-full.txt)](https://plugins.electrum.org/llms-full.txt): Complete Markdown text of every page for deep context.

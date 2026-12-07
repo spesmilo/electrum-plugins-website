@@ -60,6 +60,7 @@ PLUGINS = [
     ("ledger", "Ledger", "ledger.png"),
     ("safe-t-mini", "Safe-T mini", "safe-t.png"),
     ("trezor", "Trezor", "trezor.png"),
+    ("onekey", "OneKey", "onekey.svg"),
 ]
 
 
