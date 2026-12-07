@@ -22,6 +22,7 @@ Add a new plugin card to the appropriate category section(s) in `plugins.html`, 
 
 - **Graphical User Interface** (Qt/QML GUI) — add above `<!-- ADD NEW EXTERNAL DESKTOP PLUGIN ABOVE THIS LINE -->`
 - **Daemon only** (CLI/Daemon) — add above `<!-- ADD NEW EXTERNAL CLI PLUGIN ABOVE THIS LINE -->`
+- **Hardware Wallets** (hardware wallet device support) — add above `<!-- ADD NEW EXTERNAL HARDWARE WALLET PLUGIN ABOVE THIS LINE -->`
 
 Use this template:
 

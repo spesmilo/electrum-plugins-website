@@ -31,7 +31,7 @@ Each plugin is an `<article class="plugin-card">` with icon, name, description, 
 
 ## Adding External Plugins
 
-New external plugins go in the appropriate category section of `plugins.html` above the corresponding comment marker (`<!-- ADD NEW EXTERNAL DESKTOP PLUGIN ABOVE THIS LINE -->` or `<!-- ADD NEW EXTERNAL CLI PLUGIN ABOVE THIS LINE -->`). Plugin icons go in `assets/plugins/` (48x48+ PNG/SVG). See `CONTRIBUTING.md` for the full card template. Each plugin also needs a `plugin/{id}/index.html` share redirect page and an `assets/og/{id}.png` OG image (see CONTRIBUTING.md). After editing, regenerate the LLM/agent files: `python3 scripts/generate_llm_files.py` (see below).
+New external plugins go in the appropriate category section of `plugins.html` above the corresponding comment marker (`<!-- ADD NEW EXTERNAL DESKTOP PLUGIN ABOVE THIS LINE -->`, `<!-- ADD NEW EXTERNAL CLI PLUGIN ABOVE THIS LINE -->` or `<!-- ADD NEW EXTERNAL HARDWARE WALLET PLUGIN ABOVE THIS LINE -->`). Plugin icons go in `assets/plugins/` (48x48+ PNG/SVG). See `CONTRIBUTING.md` for the full card template. Each plugin also needs a `plugin/{id}/index.html` share redirect page and an `assets/og/{id}.png` OG image (see CONTRIBUTING.md). After editing, regenerate the LLM/agent files: `python3 scripts/generate_llm_files.py` (see below).
 
 ## Social Sharing
 
